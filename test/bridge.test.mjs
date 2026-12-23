@@ -146,6 +146,10 @@ test('one project plus unrelated company on task; only actual email counts',asyn
   assert.equal(s.items[0].parentId1038,18);assert.equal(s.items[0].companyId,8)
   assert.deepEqual(s.lookup,['sender@example.org'])
 })
+test('Bitrix may return lower-case hexadecimal project links',async t=>{
+  const s=scenario(t);s.tasks[0].ufCrmTask=['T40e_6'];await s.run()
+  assert.equal(s.items[0].parentId1038,6)
+})
 test('unique contact, ambiguous companies',async t=>{
   const s=scenario(t);s.contacts=[33];s.orgs=[4,5];await s.run()
   assert.deepEqual(s.items[0].contactIds,[33]);assert.equal(s.items[0].companyId,undefined)

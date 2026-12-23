@@ -7,7 +7,7 @@ const stageId='DT1044_16:NEW'
 const prefix='T'+entityTypeId.toString(16).toUpperCase()+'_'
 const clean=(s,n)=>Array.from(String(s??'').replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g,'').trim()).slice(0,n).join('')
 const address=s=>typeof s==='string'&&/^[^@\s;<>,"/]+@[^@\s;<>,"/]+$/.test(s.trim())?s.trim().toLowerCase():''
-const uniqueIds=(links,tag)=>[...new Set(links.filter(s=>s.startsWith(tag)).map(s=>uid(s.slice(tag.length))).filter(Boolean))]
+const uniqueIds=(links,tag)=>[...new Set(links.filter(s=>s.toUpperCase().startsWith(tag)).map(s=>uid(s.slice(tag.length))).filter(Boolean))]
 const select=['ID','TITLE','CREATED_BY','RESPONSIBLE_ID','UF_MAIL_MESSAGE','UF_CRM_TASK','STATUS','CHAT_ID','CREATED_DATE']
 export async function allowedMailboxes(api){
   const addresses=new Set()
@@ -168,7 +168,7 @@ async function finishTask(api,config,id,journal,s,itemId,ref,consistent,noticeEr
     // UF_CRM_TASK is a full array. Preserve every CRM link already on the task.
     await api('tasks.task.update',{taskId:id,fields:{UF_CRM_TASK:[...current.ufCrmTask,ref]}})
     const after=await task(api,id)
-    check(uid(after.ufMailMessage)===mid&&[...current.ufCrmTask,ref].every(x=>after.ufCrmTask.includes(x)),'LINK_VERIFY',true)
+    check(uid(after.ufMailMessage)===mid&&[...current.ufCrmTask,ref].every(x=>after.ufCrmTask.some(y=>y.toUpperCase()===x.toUpperCase())),'LINK_VERIFY',true)
     current=after
   }
   const guard=x=>{
