@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+data/
+*.sqlite*
+*.log
+*.tmp
+node_modules/
+.secrets/

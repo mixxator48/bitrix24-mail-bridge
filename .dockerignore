@@ -1,0 +1,5 @@
+*
+!package.json
+!*.mjs
+!test/
+!test/*.test.mjs

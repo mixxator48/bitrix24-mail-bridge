@@ -1,0 +1,13 @@
+{
+  "name": "bitrix24-mail-bridge",
+  "version": "1.4.1",
+  "type": "module",
+  "private": true,
+  "engines": {"node": ">=24.13"},
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "check": "node preflight.mjs",
+    "status": "node admin.mjs status"
+  }
+}

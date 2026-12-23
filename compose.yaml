@@ -1,0 +1,27 @@
+services:
+  bridge:
+    build: .
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 180s
+    env_file:
+      - .env
+    environment:
+      B24_BIND: "0.0.0.0"
+      B24_PORT: "18764"
+      B24_DB: /app/data/events.sqlite
+    ports:
+      - "127.0.0.1:18764:18764"
+    volumes:
+      - events:/app/data
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+volumes:
+  events: {}
